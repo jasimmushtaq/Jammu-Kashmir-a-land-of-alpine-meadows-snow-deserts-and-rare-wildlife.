@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jammu & Kashmir Wildlife Sanctuaries Explorer</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .hero-bg { background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://img.traveltriangle.com/blog/wp-content/uploads/2020/02/Wildlife-sanctuaries-in-Kashmir-Cover.jpg'); background-size: cover; background-position: center; }
+        .sanctuary-card { transition: all 0.3s ease; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+        .sanctuary-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        .species-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .conservation-bg { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .stats-card { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .map-container { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 8px; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Hero Section -->
+    <div class="hero-bg h-screen flex items-center justify-center text-white">
+        <div class="text-center px-6 max-w-4xl">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">Wildlife Sanctuaries of Jammu & Kashmir</h1>
+            <p class="text-xl md:text-2xl mb-8 leading-relaxed">Explore the pristine wilderness and incredible biodiversity of India's crown jewel</p>
+            <div class="flex flex-wrap justify-center gap-4 text-lg">
+                <span class="bg-green-600 px-4 py-2 rounded-full"><i class="fas fa-tree mr-2"></i>4 National Parks</span>
+                <span class="bg-blue-600 px-4 py-2 rounded-full"><i class="fas fa-mountain mr-2"></i>14 Wildlife Sanctuaries</span>
+                <span class="bg-purple-600 px-4 py-2 rounded-full"><i class="fas fa-paw mr-2"></i>200+ Species</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overview Section -->
+    <div class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold mb-6 text-gray-800">The Crown of India's Wildlife</h2>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        Jammu & Kashmir, resembling a crown on India's map, is home to some of the world's most pristine and diverse ecosystems. From the high-altitude cold deserts of Ladakh to the temperate forests of Kashmir Valley, this region hosts an incredible array of wildlife sanctuaries and national parks.
+                    </p>
+                    <div class="stats-card text-white p-6 rounded-lg mb-6">
+                        <h3 class="text-2xl font-bold mb-4"><i class="fas fa-chart-bar mr-2"></i>Protected Area Statistics</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold">4,861.28</div>
+                                <div class="text-sm opacity-90">Square km Protected</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold">48</div>
+                                <div class="text-sm opacity-90">Total Protected Areas</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/cd/Cervus_cashmeerianus_Smit.jpg" alt="Kashmir Stag - State Animal" class="rounded-lg shadow-lg mb-4 max-w-full h-auto">
+                    <div class="species-card text-white p-6 rounded-lg">
+                        <h3 class="text-2xl font-bold mb-2"><i class="fas fa-crown mr-2"></i>State Animal</h3>
+                        <h4 class="text-xl font-semibold mb-2">Kashmir Stag (Hangul)</h4>
+                        <p class="text-sm opacity-90">Cervus canadensis hanglu - A critically endangered subspecies of elk native to Kashmir, with only around 200 individuals remaining in Dachigam National Park.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wildlife Sanctuaries Section -->
+    <div class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-4 text-gray-800">Wildlife Sanctuaries</h2>
+            <p class="text-center text-gray-600 mb-12 text-lg">Discover 14 unique wildlife sanctuaries preserving diverse ecosystems</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Gulmarg Wildlife Sanctuary -->
+                <div class="sanctuary-card bg-white rounded-lg overflow-hidden">
+                    <img src="https://c8.alamy.com/comp/2EA6AW1/a-view-of-snow-covered-houses-and-mountains-in-gulmarg-gulmarg-is-a-town-a-hill-station-a-popular-skiing-destination-and-a-notified-area-committee-in-the-baramulla-district-of-jammu-and-kashmir-the-town-is-situated-in-the-pir-panjal-range-in-the-western-himalayas-and-lies-within-the-boundaries-of-gulmarg-wildlife-sanctuary-2EA6AW1.jpg" alt="Gulmarg Wildlife Sanctuary" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Gulmarg Wildlife Sanctuary</h3>
+                        <div class="text-sm text-gray-600 mb-3">
+                            <i class="fas fa-map-marker-alt mr-1"></i>Baramulla District • 180 km² • Pir Panjal Range
+                        </div>
+                        <div class="text-sm text-gray-600 mb-3">
+                            <i class="fas fa-globe mr-1"></i>34.2667°N, 74.2167°E
+                        </div>
+                        <p class="text-gray-700 text-sm mb-4">Famous for its sub-alpine forests and the prestigious Gulmarg Golf Club. Home to diverse wildlife including snow leopards and brown bears.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Himalayan Brown Bear</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Snow Leopard</span>
+                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Musk Deer</span>
+                        </div>
+                        <div class="text-xs text-gray-500">
+                            <i class="fas fa-tree mr-1"></i>Silver Fir • Blue Pine • Alpine Meadows
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hirpora Wildlife Sanctuary -->
+                <div class="sanctuary-card bg-white rounded-lg overflow-hidden">
+                    <img src="https://imgs.mongabay.com/wp-content/uploads/sites/30/2020/11/16172010/markhor-wti-4-scaled.jpg" alt="Markhor in Hirpora Wildlife Sanctuary" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Hirpora Wildlife Sanctuary</h3>
+                        <div class="text-sm text-gray-600 mb-3">
+                            <i class="fas fa-map-marker-alt mr-1"></i>Shopian District • 341 km² • Mixed Terrain
+                        </div>
+                        <p class="text-gray-700 text-sm mb-4">Critical habitat for the endangered Pir Panjal markhor. Features mixed coniferous forests and sub-alpine scrub landscapes.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs">Pir Panjal Markhor</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Himalayan Black Bear</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Tibetan Wolf</span>
+                        </div>
+                        <div class="text-xs text-gray-500">
+                            <i class="fas fa-tree mr-1"></i>Kail Pine • Spruce • Juniper Scrub
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hokersar Wildlife Sanctuary -->
+                <div class="sanctuary-card bg-white rounded-lg overflow-hidden">
+                    <img src="https://kashmirmountains.com/wp-content/uploads/Hokersar-wetland-kashmir.jpg" alt="Hokersar Wildlife Sanctuary Wetland" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Hokersar Wildlife Sanctuary</h3>
+                        <div class="text-sm text-gray-600 mb-3">
+                            <i class="fas fa-map-marker-alt mr-1"></i>10 km from Srinagar • Wetland Reserve
+                        </div>
+                        <p class="text-gray-700 text-sm mb-4">Kashmir Valley's largest bird reserve and important wetland ecosystem. Breeding ground for migratory waterfowl.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">68 Waterfowl Species</span>
+                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">White-eyed Pochard</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Large Egret</span>
+                        </div>
+                        <div class="text-xs text-gray-500">
+                            <i class="fas fa-water mr-1"></i>Reed Beds • Aquatic Vegetation • Wetland Zones
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jasrota Wildlife Sanctuary -->
+                <div class="sanctuary-card bg-white rounded-lg overflow-hidden">
+                <img src="./jas.jpg" alt="Hokersar Wildlife Sanctuary Wetland" class="w-full h-48 object-cover">
+
+                    <div class="h-48 bg-gradient-to-br from-yellow-400 to-orange-600 flex items-center justify-center">
+                        <i class="fas fa-tree text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Jasrota Wildlife Sanctuary</h3>
+                        <div class="text-sm text-gray-600 mb-3">
+                            <i class="fas fa-map-marker-alt mr-1"></i>60 km from Jammu • 10 km² • Ujh River Banks
+                        </div>
+                        <p class="text-gray-700 text-sm mb-4">Rich in bamboo plantations and riparian forests. Home to diverse mammals and excellent for bird watching.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-brown-100 text-brown-800 px-2 py-1 rounded text-xs">Cheetal</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Wild Boar</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Rhesus Monkey</span>
+                        </div>
+                        <div class="text-xs text-gray-500">
+                            <i class="fas fa-seedling mr-1"></i>Bamboo • Dalbergia • Acacia
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lachipora Wildlife Sanctuary -->
+                <div class="sanctuary-card bg-white rounded-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-purple-400 to-pink-600 flex items-center justify-center">
+                        <i class="fas fa-mountain text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Lachipora Wildlife Sanctuary</h3>
+                        <div class="text-sm text-gray-600 mb-3">
+                            <i class="fas fa-map-marker-alt mr-1"></i>90 km from Srinagar • 80 km² • High Altitude
+                        </div>
+                        <p class="text-gray-700 text-sm mb-4">Alpine sanctuary known for rare markhor and goral populations. Features diverse forest types and meadows.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs">Markhor</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Goral</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Himalayan Musk Deer</span>
+                        </div>
+                        <div class="text-xs text-gray-500">
+                            <i class="fas fa-leaf mr-1"></i>Coniferous • Broadleaf • Alpine Meadows
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overa Aru Wildlife Sanctuary -->
+                <div class="sanctuary-card bg-white rounded-lg overflow-hidden">
+                    <img src="https://zestycrush.com/wp-content/uploads/2024/10/Aru-Village-within-Overa-Aru-Valley-1024x536.jpg" alt="Overa Aru Wildlife Sanctuary" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Overa Aru Wildlife Sanctuary</h3>
+                        <div class="text-sm text-gray-600 mb-3">
+                            <i class="fas fa-map-marker-alt mr-1"></i>Overa & Aru Villages • 511 km² • Established 1981
+                        </div>
+                        <p class="text-gray-700 text-sm mb-4">Critical habitat for the Kashmir stag with 117 recorded bird species. Diverse altitude zones from deciduous to alpine.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs">Kashmir Stag</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Asiatic Ibex</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">117 Bird Species</span>
+                        </div>
+                        <div class="text-xs text-gray-500">
+                            <i class="fas fa-mountain mr-1"></i>2600-3800m Elevation • Mixed Forests
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Sanctuaries Cards -->
+                <div class="sanctuary-card bg-white rounded-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-indigo-400 to-purple-600 flex items-center justify-center">
+                        <i class="fas fa-snowflake text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Changthang Cold Desert</h3>
+                        <div class="text-sm text-gray-600 mb-3">
+                            <i class="fas fa-map-marker-alt mr-1"></i>Ladakh • High Altitude Desert
+                        </div>
+                        <p class="text-gray-700 text-sm mb-4">Unique cold desert ecosystem at extreme altitudes. Home to rare high-altitude adapted species.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Tibetan Antelope</span>
+                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Wild Yak</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sanctuary-card bg-white rounded-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-green-400 to-blue-600 flex items-center justify-center">
+                        <i class="fas fa-dove text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Nandini Wildlife Sanctuary</h3>
+                        <div class="text-sm text-gray-600 mb-3">
+                            <i class="fas fa-map-marker-alt mr-1"></i>28 km from Jammu • 34 km² • Bird Sanctuary
+                        </div>
+                        <p class="text-gray-700 text-sm mb-4">Primary bird sanctuary known for significant pheasant populations and diverse avifauna.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Pheasants</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Peafowl</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sanctuary-card bg-white rounded-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center">
+                        <i class="fas fa-fish text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Surinsar Mansar</h3>
+                        <div class="text-sm text-gray-600 mb-3">
+                            <i class="fas fa-map-marker-alt mr-1"></i>58 km from Jammu • 98 km² • Twin Lakes
+                        </div>
+                        <p class="text-gray-700 text-sm mb-4">Named after twin sacred lakes. Rich biodiversity with mixed scrub forests and diverse fauna.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Goral</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Green Pigeon</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- National Parks Section -->
+    <div class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-4 text-gray-800">National Parks</h2>
+            <p class="text-center text-gray-600 mb-12 text-lg">Four flagship national parks showcasing unique ecosystems</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Hemis National Park -->
+                <div class="sanctuary-card bg-white rounded-lg overflow-hidden">
+                    <img src="https://assets.cntraveller.in/photos/63d8b6943d7229d4cf308efa/master/w_1600%2Cc_limit/Hemis-7.jpg" alt="Hemis National Park Landscape" class="w-full h-64 object-cover">
+                    <div class="absolute top-4 right-4 bg-red-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                        <i class="fas fa-paw mr-1"></i>Snow Leopard Capital
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2 text-gray-800">Hemis National Park</h3>
+                        <div class="text-sm text-gray-600 mb-3">
+                            <i class="fas fa-map-marker-alt mr-1"></i>Leh District, Ladakh • 4,400 km² • Est. 1981
+                        </div>
+                        <p class="text-gray-700 mb-4">South Asia's largest national park and global snow leopard capital. Home to the world's highest density of snow leopards with approximately 200 individuals.</p>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div class="text-center bg-blue-50 p-3 rounded">
+                                <div class="text-2xl font-bold text-blue-600">477</div>
+                                <div class="text-sm text-gray-600">Snow Leopards in Ladakh</div>
+                            </div>
+                            <div class="text-center bg-green-50 p-3 rounded">
+                                <div class="text-2xl font-bold text-green-600">2.07</div>
+                                <div class="text-sm text-gray-600">Per 100 km² (World's Highest)</div>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-xs">Snow Leopard</span>
+                            <span class="bg-brown-100 text-brown-800 px-2 py-1 rounded text-xs">Tibetan Wolf</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Blue Sheep</span>
+                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Ibex</span>
+                        </div>
+                        <div class="text-xs text-gray-500">
+                            <i class="fas fa-thermometer-half mr-1"></i>3,000-5,200m elevation • Cold Desert & Alpine
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dachigam National Park -->
+                <div class="sanctuary-card bg-white rounded-lg overflow-hidden">
+                    <img src="https://www.tourmyindia.com/states/jammu-kashmir/image/dachigam-national-park3.jpg" alt="Dachigam National Park" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2 text-gray-800">Dachigam National Park</h3>
+                        <div class="text-sm text-gray-600 mb-3">
+                            <i class="fas fa-map-marker-alt mr-1"></i>22 km from Srinagar • 141 km² • Est. 1981
+                        </div>
+                        <p class="text-gray-700 mb-4">Last refuge of the critically endangered Kashmir stag (Hangul). Protected since 1910, this park is crucial for hangul conservation with around 200 individuals.</p>
+                        <div class="bg-red-50 p-4 rounded-lg mb-4">
+                            <h4 class="font-semibold text-red-800 mb-2"><i class="fas fa-exclamation-triangle mr-1"></i>Conservation Alert</h4>
+                            <p class="text-red-700 text-sm">Hangul population dropped from 3000-5000 in the 1940s to just ~200 today due to habitat destruction and poaching.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs">Kashmir Stag</span>
+                            <span class="bg-brown-100 text-brown-800 px-2 py-1 rounded text-xs">Himalayan Brown Bear</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Common Leopard</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Himalayan Monal</span>
+                        </div>
+                        <div class="text-xs text-gray-500">
+                            <i class="fas fa-tree mr-1"></i>Temperate Forest • Coniferous • Alpine Pastures
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kishtwar High Altitude National Park -->
+                <div class="sanctuary-card bg-white rounded-lg overflow-hidden">
+                    <div class="h-64 bg-gradient-to-br from-blue-500 to-purple-700 flex items-center justify-center relative">
+                        <i class="fas fa-mountain text-white text-8xl"></i>
+                        <div class="absolute top-4 right-4 bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            4,800m Peak
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2 text-gray-800">Kishtwar High Altitude National Park</h3>
+                        <div class="text-sm text-gray-600 mb-3">
+                            <i class="fas fa-map-marker-alt mr-1"></i>Kishtwar District • 2,150 km² • High Altitude
+                        </div>
+                        <p class="text-gray-700 mb-4">Extreme high-altitude park reaching 4,800m above sea level. Features 13 distinct vegetation types from cedar forests to alpine zones.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-brown-100 text-brown-800 px-2 py-1 rounded text-xs">Himalayan Brown Bear</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Himalayan Snowcock</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Snow Leopard</span>
+                        </div>
+                        <div class="text-xs text-gray-500">
+                            <i class="fas fa-mountain mr-1"></i>Cedar • Spruce • Silver Fir • Alpine Zone
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kazinag National Park -->
+                <div class="sanctuary-card bg-white rounded-lg overflow-hidden">
+                    <div class="h-64 bg-gradient-to-br from-green-500 to-emerald-700 flex items-center justify-center relative">
+                        <i class="fas fa-mountain text-white text-8xl"></i>
+                        <div class="absolute top-4 right-4 bg-green-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            Markhor Haven
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2 text-gray-800">Kazinag National Park</h3>
+                        <div class="text-sm text-gray-600 mb-3">
+                            <i class="fas fa-map-marker-alt mr-1"></i>Baramulla District • Conservation Focus
+                        </div>
+                        <p class="text-gray-700 mb-4">Established to conserve the rare markhor wild goat. Features coniferous forests at lower altitudes transitioning to alpine meadows.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs">Markhor</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Himalayan Musk Deer</span>
+                            <span class="bg-brown-100 text-brown-800 px-2 py-1 rounded text-xs">Kashmir Flying Squirrel</span>
+                        </div>
+                        <div class="text-xs text-gray-500">
+                            <i class="fas fa-thermometer-half mr-1"></i>-20°C to +30°C • Alpine Meadows
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Species Showcase -->
+    <div class="py-20 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-4">Iconic Wildlife Species</h2>
+            <p class="text-center text-gray-300 mb-12 text-lg">Meet the magnificent creatures that call J&K home</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Kashmir Stag -->
+                <div class="bg-gray-800 rounded-lg overflow-hidden transform hover:scale-105 transition-transform">
+                    <img src="https://wildlifesos.org/wp-content/uploads/2024/01/Kashmiri-Hangul-1-2-1080x1080.jpg" alt="Kashmir Stag" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">Kashmir Stag (Hangul)</h3>
+                        <div class="text-red-400 text-sm mb-2"><i class="fas fa-exclamation-triangle mr-1"></i>Critically Endangered</div>
+                        <p class="text-gray-300 text-sm">~200 individuals remaining in Dachigam National Park</p>
+                    </div>
+                </div>
+
+                <!-- Snow Leopard -->
+                <div class="bg-gray-800 rounded-lg overflow-hidden transform hover:scale-105 transition-transform">
+                    <img src="https://researchmatters.in/sites/researchmatters.in/files/SnowLeopard.jpg" alt="Snow Leopard" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">Snow Leopard</h3>
+                        <div class="text-yellow-400 text-sm mb-2"><i class="fas fa-crown mr-1"></i>Flagship Species</div>
+                        <p class="text-gray-300 text-sm">477 individuals in Ladakh - world's highest density</p>
+                    </div>
+                </div>
+
+                <!-- Himalayan Brown Bear -->
+                <div class="bg-gray-800 rounded-lg overflow-hidden transform hover:scale-105 transition-transform">
+                    <img src="https://wildlifesos.org/wp-content/uploads/2018/01/Brown-Bear-dachigam-3.jpg" alt="Himalayan Brown Bear" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">Himalayan Brown Bear</h3>
+                        <div class="text-orange-400 text-sm mb-2"><i class="fas fa-shield-alt mr-1"></i>Protected</div>
+                        <p class="text-gray-300 text-sm">Found in high-altitude regions of Dachigam and Hemis</p>
+                    </div>
+                </div>
+
+                <!-- Markhor -->
+                <div class="bg-gray-800 rounded-lg overflow-hidden transform hover:scale-105 transition-transform">
+                    <div class="h-48 bg-gradient-to-br from-brown-400 to-yellow-600 flex items-center justify-center">
+                        <i class="fas fa-mountain text-white text-6xl"></i>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">Pir Panjal Markhor</h3>
+                        <div class="text-red-400 text-sm mb-2"><i class="fas fa-exclamation-triangle mr-1"></i>Endangered</div>
+                        <p class="text-gray-300 text-sm">~50 individuals in Hirpora and Kazinag</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Species Grid -->
+            <div class="mt-12 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <div class="bg-gray-800 p-4 rounded-lg text-center">
+                    <i class="fas fa-cat text-3xl mb-2 text-yellow-400"></i>
+                    <div class="text-sm font-semibold">Common Leopard</div>
+                </div>
+                <div class="bg-gray-800 p-4 rounded-lg text-center">
+                    <i class="fas fa-crow text-3xl mb-2 text-blue-400"></i>
+                    <div class="text-sm font-semibold">Himalayan Monal</div>
+                </div>
+                <div class="bg-gray-800 p-4 rounded-lg text-center">
+                    <i class="fas fa-horse text-3xl mb-2 text-green-400"></i>
+                    <div class="text-sm font-semibold">Musk Deer</div>
+                </div>
+                <div class="bg-gray-800 p-4 rounded-lg text-center">
+                    <i class="fas fa-dog text-3xl mb-2 text-purple-400"></i>
+                    <div class="text-sm font-semibold">Tibetan Wolf</div>
+                </div>
+                <div class="bg-gray-800 p-4 rounded-lg text-center">
+                    <i class="fas fa-horse text-3xl mb-2 text-red-400"></i>
+                    <div class="text-sm font-semibold">Asiatic Ibex</div>
+                </div>
+                <div class="bg-gray-800 p-4 rounded-lg text-center">
+                    <i class="fas fa-dove text-3xl mb-2 text-indigo-400"></i>
+                    <div class="text-sm font-semibold">68+ Bird Species</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Map Section -->
+    <div class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Protected Areas Map</h2>
+            
+            <div class="map-container p-8 mb-8">
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Jammu & Kashmir Wildlife Distribution</h3>
+                    <p class="text-gray-600">Geographic distribution of national parks and wildlife sanctuaries across three regions</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Kashmir Region -->
+                    <div class="bg-green-50 p-6 rounded-lg">
+                        <h4 class="text-xl font-bold text-green-800 mb-4"><i class="fas fa-leaf mr-2"></i>Kashmir Valley</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex items-center"><i class="fas fa-circle text-green-600 mr-2 text-xs"></i>Dachigam National Park</li>
+                            <li class="flex items-center"><i class="fas fa-circle text-green-600 mr-2 text-xs"></i>Gulmarg Wildlife Sanctuary</li>
+                            <li class="flex items-center"><i class="fas fa-circle text-green-600 mr-2 text-xs"></i>Hokersar Wildlife Sanctuary</li>
+                            <li class="flex items-center"><i class="fas fa-circle text-green-600 mr-2 text-xs"></i>Overa Aru Wildlife Sanctuary</li>
+                            <li class="flex items-center"><i class="fas fa-circle text-green-600 mr-2 text-xs"></i>Hirpora Wildlife Sanctuary</li>
+                            <li class="flex items-center"><i class="fas fa-circle text-green-600 mr-2 text-xs"></i>Lachipora Wildlife Sanctuary</li>
+                        </ul>
+                        <div class="mt-4 text-xs text-gray-600">
+                            <strong>Climate:</strong> Temperate • <strong>Elevation:</strong> 1,500-4,300m
+                        </div>
+                    </div>
+
+                    <!-- Jammu Region -->
+                    <div class="bg-orange-50 p-6 rounded-lg">
+                        <h4 class="text-xl font-bold text-orange-800 mb-4"><i class="fas fa-mountain mr-2"></i>Jammu Region</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex items-center"><i class="fas fa-circle text-orange-600 mr-2 text-xs"></i>Kishtwar National Park</li>
+                            <li class="flex items-center"><i class="fas fa-circle text-orange-600 mr-2 text-xs"></i>Jasrota Wildlife Sanctuary</li>
+                            <li class="flex items-center"><i class="fas fa-circle text-orange-600 mr-2 text-xs"></i>Nandini Wildlife Sanctuary</li>
+                            <li class="flex items-center"><i class="fas fa-circle text-orange-600 mr-2 text-xs"></i>Ramnagar Wildlife Sanctuary</li>
+                            <li class="flex items-center"><i class="fas fa-circle text-orange-600 mr-2 text-xs"></i>Surinsar Mansar Sanctuary</li>
+                            <li class="flex items-center"><i class="fas fa-circle text-orange-600 mr-2 text-xs"></i>Trikuta Wildlife Sanctuary</li>
+                        </ul>
+                        <div class="mt-4 text-xs text-gray-600">
+                            <strong>Climate:</strong> Subtropical • <strong>Elevation:</strong> 300-4,800m
+                        </div>
+                    </div>
+
+                    <!-- Ladakh Region -->
+                    <div class="bg-blue-50 p-6 rounded-lg">
+                        <h4 class="text-xl font-bold text-blue-800 mb-4"><i class="fas fa-snowflake mr-2"></i>Ladakh Region</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex items-center"><i class="fas fa-circle text-blue-600 mr-2 text-xs"></i>Hemis National Park</li>
+                            <li class="flex items-center"><i class="fas fa-circle text-blue-600 mr-2 text-xs"></i>Changthang Cold Desert</li>
+                            <li class="flex items-center"><i class="fas fa-circle text-blue-600 mr-2 text-xs"></i>Karakoram Wildlife Sanctuary</li>
+                        </ul>
+                        <div class="mt-4 text-xs text-gray-600">
+                            <strong>Climate:</strong> Cold Desert • <strong>Elevation:</strong> 3,000-5,200m
+                        </div>
+                        <div class="mt-2 bg-blue-100 p-2 rounded text-xs">
+                            <strong>Special:</strong> World's highest snow leopard density
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Coordinates -->
+            <div class="bg-gray-50 p-6 rounded-lg">
+                <h4 class="text-lg font-bold text-gray-800 mb-4"><i class="fas fa-map-marker-alt mr-2"></i>Key Locations Coordinates</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="text-sm">
+                        <strong>Gulmarg Wildlife Sanctuary:</strong><br>
+                        34.2667°N, 74.2167°E
+                    </div>
+                    <div class="text-sm">
+                        <strong>Dachigam National Park:</strong><br>
+                        34.08°N, 75.0°E (22km from Srinagar)
+                    </div>
+                    <div class="text-sm">
+                        <strong>Hemis National Park:</strong><br>
+                        34.15°N, 77.63°E (50km from Leh)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conservation Section -->
+    <div class="conservation-bg py-20 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">Conservation Efforts</h2>
+                <p class="text-xl text-opacity-90">Protecting J&K's precious biodiversity for future generations</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="bg-white bg-opacity-20 p-6 rounded-lg text-center">
+                    <i class="fas fa-shield-alt text-4xl mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">4,861.28 km²</h3>
+                    <p class="text-sm">Protected Area Network</p>
+                </div>
+                <div class="bg-white bg-opacity-20 p-6 rounded-lg text-center">
+                    <i class="fas fa-users text-4xl mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Community</h3>
+                    <p class="text-sm">Involvement Programs</p>
+                </div>
+                <div class="bg-white bg-opacity-20 p-6 rounded-lg text-center">
+                    <i class="fas fa-camera text-4xl mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Research</h3>
+                    <p class="text-sm">Camera Trap Studies</p>
+                </div>
+                <div class="bg-white bg-opacity-20 p-6 rounded-lg text-center">
+                    <i class="fas fa-graduation-cap text-4xl mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Education</h3>
+                    <p class="text-sm">Awareness Programs</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white bg-opacity-10 p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold mb-4"><i class="fas fa-heartbeat mr-2"></i>Success Stories</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mr-2 mt-1 flex-shrink-0"></i>
+                            <span>Hemis National Park achieves world's highest snow leopard density (2.07 per 100 km²)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mr-2 mt-1 flex-shrink-0"></i>
+                            <span>Kashmir stag population stabilized in Dachigam through intensive protection</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mr-2 mt-1 flex-shrink-0"></i>
+                            <span>Markhor conservation showing positive results in Hirpora Sanctuary</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-white bg-opacity-10 p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold mb-4"><i class="fas fa-exclamation-triangle mr-2"></i>Current Challenges</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-minus-circle text-red-400 mr-2 mt-1 flex-shrink-0"></i>
+                            <span>Habitat fragmentation due to development pressures</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-minus-circle text-red-400 mr-2 mt-1 flex-shrink-0"></i>
+                            <span>Human-wildlife conflict in peripheral areas</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-minus-circle text-red-400 mr-2 mt-1 flex-shrink-0"></i>
+                            <span>Climate change impacts on high-altitude ecosystems</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Safari Guidelines -->
+    <div class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Responsible Wildlife Tourism</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold mb-4 text-green-800"><i class="fas fa-check-circle mr-2"></i>Do's</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-tshirt text-green-600 mr-3 mt-1"></i>
+                            <span>Wear light-colored, full-coverage clothing for protection and better wildlife viewing</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-volume-down text-green-600 mr-3 mt-1"></i>
+                            <span>Maintain silence and calm behavior to avoid disturbing wildlife</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-camera text-green-600 mr-3 mt-1"></i>
+                            <span>Bring cameras for capturing once-in-a-lifetime wildlife moments</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-user-tie text-green-600 mr-3 mt-1"></i>
+                            <span>Always travel with expert naturalist guides for better sightings</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-sun text-green-600 mr-3 mt-1"></i>
+                            <span>Use sunscreen, sunglasses, and appropriate footwear for protection</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold mb-4 text-red-800"><i class="fas fa-times-circle mr-2"></i>Don'ts</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-trash text-red-600 mr-3 mt-1"></i>
+                            <span>Never litter - carry all non-biodegradable materials back with you</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-utensils text-red-600 mr-3 mt-1"></i>
+                            <span>Absolutely no feeding of wild animals - it's dangerous and harmful</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-mobile-alt text-red-600 mr-3 mt-1"></i>
+                            <span>Keep mobile phones switched off during safari drives</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-volume-up text-red-600 mr-3 mt-1"></i>
+                            <span>Avoid loud conversations, especially during wildlife sightings</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-smoking text-red-600 mr-3 mt-1"></i>
+                            <span>No smoking or alcohol consumption in protected areas</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="bg-blue-100 p-6 rounded-lg mt-8">
+                <h4 class="text-xl font-bold text-blue-800 mb-3"><i class="fas fa-info-circle mr-2"></i>Visitor Information</h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <div>
+                        <strong>Best Time to Visit:</strong><br>
+                        Oct-Mar (Wildlife viewing)<br>
+                        Mar-May (Bird watching)
+                    </div>
+                    <div>
+                        <strong>Permits Required:</strong><br>
+                        Entry permits for all parks<br>
+                        Special permits for Ladakh region
+                    </div>
+                    <div>
+                        <strong>Accommodation:</strong><br>
+                        Forest guest houses<br>
+                        Eco-lodges and camps
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Contact Information</h3>
+                    <p class="text-gray-300 mb-2"><i class="fas fa-building mr-2"></i>Department of Wildlife Protection, J&K</p>
+                    <p class="text-gray-300 mb-2"><i class="fas fa-globe mr-2"></i>jkwildlife.com</p>
+                    <p class="text-gray-300"><i class="fas fa-phone mr-2"></i>For permits and information</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Quick Facts</h3>
+                    <ul class="text-gray-300 space-y-1 text-sm">
+                        <li>• 4 National Parks</li>
+                        <li>• 14 Wildlife Sanctuaries</li>
+                        <li>• 30 Conservation Reserves</li>
+                        <li>• 4,861.28 km² Protected Area</li>
+                        <li>• World's highest snow leopard density</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Conservation Message</h3>
+                    <p class="text-gray-300 text-sm italic">
+                        "Remember that we are visiting their home. When we are there, let's follow their rules. Be a responsible wildlife tourist."
+                    </p>
+                    <div class="mt-4">
+                        <span class="bg-green-600 px-3 py-1 rounded-full text-xs">
+                            <i class="fas fa-leaf mr-1"></i>Sustainable Tourism
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2024 Jammu & Kashmir Wildlife Sanctuaries Explorer. Created for conservation awareness and responsible tourism.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple interactivity for better user experience
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scrolling for any anchor links
+            const links = document.querySelectorAll('a[href^="#"]');
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // Add loading animation for images
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.addEventListener('load', function() {
+                    this.style.opacity = '1';
+                });
+                img.style.opacity = '0';
+                img.style.transition = 'opacity 0.3s ease';
+            });
+
+            // Image error handling - fallback to gradient for broken images
+            images.forEach(img => {
+                img.addEventListener('error', function() {
+                    this.style.display = 'none';
+                    const parent = this.parentElement;
+                    if (!parent.querySelector('.fallback-gradient')) {
+                        const fallback = document.createElement('div');
+                        fallback.className = 'fallback-gradient h-48 bg-gradient-to-br from-gray-400 to-gray-600 flex items-center justify-center';
+                        fallback.innerHTML = '<i class="fas fa-mountain text-white text-6xl"></i>';
+                        parent.insertBefore(fallback, this);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
