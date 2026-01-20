@@ -1,0 +1,1 @@
+built using HTML, CSS, and JavaScript, focused on raising awareness about the incredible biodiversity and protected regions of Jammu & Kashmir — a land of alpine meadows, snow deserts, and rare wildlife.
